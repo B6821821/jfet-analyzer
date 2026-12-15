@@ -1,0 +1,79 @@
+﻿<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JFET Analyzer - Lab 05</title>
+  <style>
+    :root { --bg:#f6f8fb; --card:#fff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --accent:#0f766e; --accent2:#115e59; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: "Segoe UI", Tahoma, sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+    header { background: linear-gradient(120deg,#134e4a,#0f766e); color:#fff; padding:32px 20px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    h1 { margin:0 0 6px; font-size: 28px; }
+    header p { margin:4px 0; opacity:.92; }
+    header a { color:#ccfbf1; }
+    main { padding: 28px 0 40px; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; text-decoration:none; color:inherit; display:block; transition: transform .08s ease, box-shadow .08s ease; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.06); }
+    .tag { display:inline-block; font-size:12px; font-weight:600; color:var(--accent2); background:#ecfdf5; border:1px solid #a7f3d0; padding:2px 8px; border-radius:999px; margin-bottom:8px; }
+    .card h2 { margin:4px 0 6px; font-size:18px; color:#111827; }
+    .card p { margin:0; color:var(--muted); font-size:14px; }
+    .section-title { font-size:14px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin: 10px 0 12px; }
+    .note { margin-top:22px; padding:14px 16px; background:#fff; border:1px solid var(--line); border-radius:10px; color:var(--muted); font-size:14px; }
+    footer { padding: 10px 0 30px; color:var(--muted); font-size:13px; text-align:center; }
+    code { background:#f3f4f6; padding:1px 5px; border-radius:4px; font-size:0.95em; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>JFET Analyzer (Lab 05)</h1>
+      <p>N-channel JFET DC Transfer Characteristic &amp; Self-Bias (Shockley model)</p>
+      <p>ENG29 2121 Computer Programming for Electrical Engineers | ผู้จัดทำ: รุจาภา หงส์พนัส (B6821821)</p>
+      <p>Repo: <a href="https://github.com/B6821821/jfet-analyzer">github.com/B6821821/jfet-analyzer</a></p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="section-title">เอกสารโปรเจกต์ (เปิดอ่านแต่ละหน้าได้)</div>
+    <div class="grid">
+      <a class="card" href="viewer.html?file=../README.md&title=README">
+        <span class="tag">Overview</span>
+        <h2>README</h2>
+        <p>ภาพรวมโปรเจกต์ วิธีติดตั้ง วิธีรัน และตัวอย่างผลลัพธ์</p>
+      </a>
+      <a class="card" href="viewer.html?file=../docs/ideas.md&title=Ideas%20(Before%20AI%20%2F%20AI%20Review)">
+        <span class="tag">Docs</span>
+        <h2>ideas.md</h2>
+        <p>แนวคิดก่อนใช้ AI และสรุปผลการ review/ตัดสินใจออกแบบ</p>
+      </a>
+      <a class="card" href="viewer.html?file=../docs/design.md&title=Design">
+        <span class="tag">Docs</span>
+        <h2>design.md</h2>
+        <p>Problem statement, scope, FR/NFR, algorithm และ test plan</p>
+      </a>
+      <a class="card" href="viewer.html?file=../docs/validation.md&title=Validation">
+        <span class="tag">Docs</span>
+        <h2>validation.md</h2>
+        <p>การคำนวณอ้างอิง (manual) และผลทดสอบ J1-J8 พร้อมสรุป</p>
+      </a>
+      <a class="card" href="plot.html">
+        <span class="tag">Output</span>
+        <h2>Transfer Curve Plot</h2>
+        <p>กราฟ ID-VGS (transfer_curve.png) ที่โปรแกรมสร้างจากโมเดล Shockley</p>
+      </a>
+      <a class="card" href="https://github.com/B6821821/jfet-analyzer/tree/main/src">
+        <span class="tag">Source</span>
+        <h2>Source Code (src/)</h2>
+        <p>โค้ด Python: jfet_model.py, self_bias.py, main.py (เปิดบน GitHub)</p>
+      </a>
+    </div>
+    <div class="note">
+      <strong>หมายเหตุ:</strong> หน้าเว็บนี้เป็น static page สำหรับอ่านเอกสารและดูผลลัพธ์บน GitHub Pages.
+      การรันโปรแกรมคำนวณทำผ่าน Python CLI ตามคำสั่งใน README (เช่น <code>python -m src.main demo</code>).
+    </div>
+  </main>
+  <footer class="wrap">JFET Analyzer &middot; Lab 05 &middot; B6821821</footer>
+</body>
+</html>

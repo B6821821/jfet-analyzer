@@ -1,0 +1,52 @@
+﻿<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Transfer Curve - JFET Analyzer</title>
+  <style>
+    :root { --bg:#f6f8fb; --card:#fff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --accent:#0f766e; }
+    body { margin:0; font-family: "Segoe UI", Tahoma, sans-serif; background:var(--bg); color:var(--ink); }
+    .top { background:#134e4a; color:#fff; padding:14px 20px; }
+    .top .wrap { max-width: 980px; margin:0 auto; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+    .top a { color:#ccfbf1; text-decoration:none; font-size:14px; }
+    .top .title { font-weight:700; font-size:16px; margin-right:auto; }
+    main { max-width: 980px; margin: 24px auto; padding: 0 20px 40px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+    h1 { margin:0 0 6px; font-size:22px; }
+    p { color:var(--muted); margin:6px 0 14px; }
+    .plot { text-align:center; }
+    .plot img { max-width:100%; height:auto; border:1px solid var(--line); border-radius:8px; background:#fff; }
+    .meta { margin-top:14px; font-size:14px; color:#374151; }
+    code { background:#f3f4f6; padding:1px 5px; border-radius:4px; }
+    ul { margin:8px 0 0 20px; color:#374151; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="wrap">
+      <a href="index.html">&larr; กลับหน้าหลัก</a>
+      <span class="title">Transfer Curve Plot</span>
+      <a href="https://github.com/B6821821/jfet-analyzer/blob/main/outputs/transfer_curve.png" target="_blank" rel="noopener">ดูบน GitHub</a>
+    </div>
+  </div>
+  <main>
+    <div class="card">
+      <h1>DC Transfer Characteristic (N-channel JFET)</h1>
+      <p>กราฟนี้สร้างจากโปรแกรม <code>python -m src.main demo</code> (Shockley model)</p>
+      <div class="plot">
+        <img src="../outputs/transfer_curve.png" alt="JFET transfer curve ID vs VGS" />
+      </div>
+      <div class="meta">
+        <strong>พารามิเตอร์ที่ใช้พล็อต (ค่า demo):</strong>
+        <ul>
+          <li>IDSS = 8 mA, VP = -4 V</li>
+          <li>ช่วงพล็อต: VP &le; VGS &le; 0</li>
+          <li>สมการ: <code>ID = IDSS * (1 - VGS/VP)^2</code></li>
+        </ul>
+        <p style="margin-top:12px;">ไฟล์ต้นฉบับ: <code>outputs/transfer_curve.png</code></p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

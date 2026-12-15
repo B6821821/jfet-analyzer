@@ -1,0 +1,87 @@
+﻿<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Document Viewer - JFET Analyzer</title>
+  <style>
+    :root { --bg:#f6f8fb; --card:#fff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --accent:#0f766e; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: "Segoe UI", Tahoma, sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .top { background:#134e4a; color:#fff; padding:14px 20px; position:sticky; top:0; z-index:5; }
+    .top .wrap { max-width: 980px; margin:0 auto; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+    .top a { color:#ccfbf1; text-decoration:none; font-size:14px; }
+    .top a:hover { text-decoration:underline; }
+    .top .title { font-weight:700; font-size:16px; margin-right:auto; }
+    main { max-width: 980px; margin: 24px auto; padding: 0 20px 40px; }
+    .content { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:28px 28px 32px; overflow-wrap:anywhere; }
+    .content h1 { margin-top:0; font-size:26px; border-bottom:1px solid var(--line); padding-bottom:10px; }
+    .content h2 { margin-top:28px; font-size:20px; border-bottom:1px solid #f0f0f0; padding-bottom:6px; }
+    .content h3 { margin-top:22px; font-size:17px; }
+    .content pre { background:#f8fafc; border:1px solid var(--line); padding:14px; border-radius:8px; overflow:auto; font-size:13px; line-height:1.5; }
+    .content code { background:#f3f4f6; padding:1px 5px; border-radius:4px; font-size:0.92em; }
+    .content pre code { background:transparent; padding:0; }
+    .content table { border-collapse:collapse; width:100%; margin:12px 0; font-size:14px; display:block; overflow:auto; }
+    .content th, .content td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    .content th { background:#f8fafc; }
+    .content blockquote { margin:10px 0; padding:8px 14px; border-left:4px solid #99f6e4; background:#f0fdfa; color:#374151; }
+    .content ul, .content ol { padding-left: 22px; }
+    .meta { color:var(--muted); font-size:13px; margin-bottom:14px; }
+    .meta a { color:var(--accent); }
+    .error { color:#b91c1c; background:#fef2f2; border:1px solid #fecaca; padding:14px; border-radius:8px; }
+    .loading { color:var(--muted); padding:30px 0; text-align:center; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="top">
+    <div class="wrap">
+      <a href="index.html">&larr; กลับหน้าหลัก</a>
+      <span class="title" id="pageTitle">Document</span>
+      <a id="rawLink" href="#" target="_blank" rel="noopener">เปิดไฟล์ต้นฉบับ</a>
+    </div>
+  </div>
+  <main>
+    <div class="meta">แหล่งที่มา: <a id="srcLink" href="#" target="_blank" rel="noopener"></a></div>
+    <div id="content" class="content"><div class="loading">กำลังโหลดเอกสาร...</div></div>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var file = params.get('file') || '../README.md';
+      var title = params.get('title') || file.split('/').pop();
+      document.getElementById('pageTitle').textContent = title;
+      document.title = title + ' - JFET Analyzer';
+
+      // Resolve to a clean relative path within the repo
+      var link = document.getElementById('rawLink');
+      var src = document.getElementById('srcLink');
+      link.href = file;
+      src.href = file;
+      src.textContent = file.replace(/^\.\.\//, '');
+
+      // Also provide a GitHub link for convenience
+      var repoBase = 'https://github.com/B6821821/jfet-analyzer/blob/main/';
+      var repoPath = file.replace(/^\.\.\//, '');
+      link.href = repoBase + repoPath;
+      link.textContent = 'ดูบน GitHub';
+
+      fetch(file)
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status + ' (' + r.statusText + ')');
+          return r.text();
+        })
+        .then(function (md) {
+          marked.setOptions({ gfm: true, breaks: false });
+          document.getElementById('content').innerHTML = marked.parse(md);
+        })
+        .catch(function (err) {
+          document.getElementById('content').innerHTML =
+            '<div class="error"><strong>โหลดเอกสารไม่สำเร็จ:</strong> ' + err.message +
+            '<br><br>ลองเปิดไฟล์โดยตรง: <a href="' + file + '">' + file + '</a>' +
+            '<br>หรือเปิดบน GitHub: <a href="' + repoBase + repoPath + '">' + repoPath + '</a></div>';
+        });
+    })();
+  </script>
+</body>
+</html>
